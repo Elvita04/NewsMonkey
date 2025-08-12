@@ -1,0 +1,362 @@
+import React, { Component } from 'react'
+import NewsItem from './NewsItem'
+import PropTypes from 'prop-types'
+import InfiniteScroll from 'react-infinite-scroll-component';
+
+export class News extends Component {
+  static defaultProps = {
+    country: 'us',
+    pageSize: 8,
+    category: 'general',
+  }
+  static propTypes = {
+    country: PropTypes.string,
+    pageSize: PropTypes.number,
+    category: PropTypes.string,
+  }
+ articles = [
+    {
+      "source": {
+        "id": "the-wall-street-journal",
+        "name": "The Wall Street Journal"
+      },
+      "author": "WSJ Staff, Spencer Jakab, Ed Ballard, Alex Ossola, Roshan Fernandez, Ben Glickman, Lauren Thomas, Harriet Torry, Te-Ping Chen, Telis Demos, Gunjan Banerji, Amrith Ramkumar, Heard Editors",
+      "title": "Stock Market Today: Dow Futures Rise After Friday's Selloff; New Tariff Deadline Eyed — Live Updates - The Wall Street Journal",
+      "description": "Trump’s tariffs and trade deals continue to affect global markets. Follow along for live updates on the Dow, S&P 500 and Nasdaq.",
+      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-08-04-2025",
+      "urlToImage": "https://images.wsj.net/im-34062673/social",
+      "publishedAt": "2025-08-04T12:29:00Z",
+      "content": "Markets are regaining some calm after Friday's selloff.\r\nStock futures rose, putting indexes on course to regain ground. Markets were buffeted late last week by President Trumps tariff moves, a gloom… [+1889 chars]"
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "NBCSports.com"
+      },
+      "author": "Josh Alper",
+      "title": "Brandon Beane: “Disappointed” James Cook missed practice, I wish we weren’t here - NBC Sports",
+      "description": "Cook said \"business\" was the reason he didn't practice Sunday.",
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/brandon-beane-james-cook-not-practicing-disappointing-i-wish-we-werent-here",
+      "urlToImage": "https://nbcsports.brightspotcdn.com/dims4/default/5051e4d/2147483647/strip/true/crop/3300x1856+0+0/resize/1440x810!/quality/90/?url=https%3A%2F%2Fnbc-sports-production-nbc-sports.s3.us-east-1.amazonaws.com%2Fbrightspot%2Feb%2F17%2Ff7c22ec548b68472a28fba284b7b%2Fhttps-delivery-gettyimages.com%2Fdownloads%2F2193722672",
+      "publishedAt": "2025-08-04T12:00:58Z",
+      "content": "Bills running back James Cook has been open about his desire for a new contract, but he reported to training camp and was taking part in practice until Sunday. \r\nOn Sunday, Cook watched the session i… [+1089 chars]"
+    },
+    {
+      "source": {
+        "id": "the-washington-post",
+        "name": "The Washington Post"
+      },
+      "author": "Rachel Meltzer Warren",
+      "title": "What makes the Mediterranean diet so healthy - The Washington Post",
+      "description": "In addition to age, a common risk factor for chronic inflammation is a high-fat, high-sugar diet.",
+      "url": "https://www.washingtonpost.com/wellness/2025/08/04/mediterranean-diet-benefits-inflammation/",
+      "urlToImage": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://arc-anglerfish-washpost-prod-washpost.s3.amazonaws.com/public/7TTJS5PPEESTPR7ZYKUCB6MV4E.jpg&w=1440",
+      "publishedAt": "2025-08-04T11:32:02Z",
+      "content": "Consumer Reports has no financial relationship with any advertisers on this site.\r\nDespite its well-deserved reputation for contributing to health problems, inflammation in small doses is actually go… [+7431 chars]"
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "CNBC"
+      },
+      "author": "Leslie Josephs",
+      "title": "More than 3,000 Boeing defense workers go on strike after rejecting contract - CNBC",
+      "description": "More than 3,000 Boeing defense workers go on strike.",
+      "url": "https://www.cnbc.com/2025/08/04/boeing-defense-workers-go-on-strike-after-rejecting-contract.html",
+      "urlToImage": "https://image.cnbcfm.com/api/v1/image/108181069-1754310985356-gettyimages-2227800326-BOEING_DEFENSE_STRIKE.jpeg?v=1754311013&w=1920&h=1080",
+      "publishedAt": "2025-08-04T11:16:10Z",
+      "content": "Some 3,200 Boeing defense unit workers went on strike for the first time in almost three decades early Monday after turning down a contract offer with the company.\r\nBoeing had offered a 20% wage incr… [+1652 chars]"
+    },
+    {
+      "source": {
+        "id": "abc-news",
+        "name": "ABC News"
+      },
+      "author": "ABC News",
+      "title": "Trump envoy Witkoff to head to Russia for 'last chance' Ukraine ceasefire talks - ABC News",
+      "description": null,
+      "url": "https://abcnews.go.com/International/trump-envoy-witkoff-head-russia-chance-ukraine-talks/story?id\\\\u003d124336363",
+      "urlToImage": null,
+      "publishedAt": "2025-08-04T10:17:58Z",
+      "content": null
+    },
+    {
+      "source": {
+        "id": "the-washington-post",
+        "name": "The Washington Post"
+      },
+      "author": "Geoffrey A. Fowler",
+      "title": "Column | Zuckerberg fired the fact-checkers. We tested their replacement. - The Washington Post",
+      "description": "Our tech columnist drafted 65 community notes, Meta’s new crowdsourced system to fight falsehoods. It failed to make a dent.",
+      "url": "https://www.washingtonpost.com/technology/2025/08/04/meta-fact-check-community-notes-test-facebook-instagram/",
+      "urlToImage": "https://www.washingtonpost.com/wp-apps/imrs.php?src=https://arc-anglerfish-washpost-prod-washpost.s3.amazonaws.com/public/XCMWQSMTRNHATPI6MQCFMM77MY.gif&w=1440",
+      "publishedAt": "2025-08-04T10:02:56Z",
+      "content": "When a hoax about Donald Trump went viral at the funeral of Pope Francis, I went on social media to try to set the record straight. Im a volunteer for community notes, a program Mark Zuckerberg annou… [+8511 chars]"
+    },
+    {
+      "source": {
+        "id": "politico",
+        "name": "Politico"
+      },
+      "author": "Liz Crampton, Nick Reisman",
+      "title": "Moderate Democrats change their tone on Israel - Politico",
+      "description": "Ritchie Torres is threading a needle after emphatic defense of Israel for most of the war.",
+      "url": "https://www.politico.com/news/2025/08/04/moderate-democrats-israel-support-tone-ritchie-torres-00491554",
+      "urlToImage": "https://www.politico.com/dims4/default/resize/1200/quality/90/format/jpg?url=https%3A%2F%2Fstatic.politico.com%2Fa8%2F49%2F84cf255e4bc38461973bbff9629a%2Fu-s-congress-95612.jpg",
+      "publishedAt": "2025-08-04T09:55:00Z",
+      "content": "He insisted his longheld defense of Israel still stands. I feel its possible to be an unapologetic Zionist while at the same time recognizing theres a crisis in Gaza and recognizing the war has poorl… [+7719 chars]"
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "Wccftech"
+      },
+      "author": null,
+      "title": "Apple Is Reportedly Exploring Bringing Tandem OLED Technology To iPhones, The Same Displays Currently Used On The M4 iPad Pro Lineup; Implementation Might Not Happen Before 2028 - Wccftech",
+      "description": "Tandem OLED currently only exists on the iPad Pro models, but a new report states that Apple is thinking about bringing this technology to the iPhone",
+      "url": "https://wccftech.com/apple-exploring-bringing-tandem-oled-to-iphones/",
+      "urlToImage": "https://cdn.wccftech.com/wp-content/uploads/2025/08/iPhone-17-2.jpg",
+      "publishedAt": "2025-08-04T09:22:00Z",
+      "content": "The iPhone 17 family launching later this year might feature LTPO OLEDs, giving them access to high refresh rates, but there is still a ton of underlying technology that has yet to arrive to these de… [+1965 chars]"
+    },
+    {
+      "source": {
+        "id": "abc-news",
+        "name": "ABC News"
+      },
+      "author": "ABC News",
+      "title": "Former football coach Derek Dooley entering Georgia Senate race - ABC News",
+      "description": null,
+      "url": "https://abcnews.go.com/Politics/former-football-coach-derek-dooley-entering-georgia-senate/story?id\\\\u003d124326644",
+      "urlToImage": null,
+      "publishedAt": "2025-08-04T09:11:36Z",
+      "content": null
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "Spaceflight Now"
+      },
+      "author": null,
+      "title": "Starlink mission marks SpaceX’s 450th flight-proven Falcon booster launched - Spaceflight Now",
+      "description": null,
+      "url": "https://spaceflightnow.com/2025/08/03/live-coverage-spacex-to-launch-28-starlink-satellites-on-falcon-9-rocket-from-cape-canaveral-8/",
+      "urlToImage": null,
+      "publishedAt": "2025-08-04T09:06:54Z",
+      "content": "File: A SpaceX Falcon 9 rocket stands at Space Launch Complex 40 (SLC-40) at Cape Canaveral Space Force Station. Image: Adam Bernstein/Spaceflight Now\r\nUpdate Aug. 4, 4:30 a.m. EDT: SpaceX landed its… [+2419 chars]"
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "BBC News"
+      },
+      "author": "Veronique Greenwood",
+      "title": "The quest to make an ice cream that doesn't melt - BBC",
+      "description": "Ice cream is a staple of summer – but melts quickly when the mercury rises. Can scientists help it keep its cool?",
+      "url": "https://www.bbc.com/future/article/20250801-the-quest-to-make-an-ice-cream-that-doesnt-melt",
+      "urlToImage": "https://ychef.files.bbci.co.uk/624x351/p0ltnhxz.jpg",
+      "publishedAt": "2025-08-04T09:01:35Z",
+      "content": "That said, this chemical trick is not a way to freeze time and break the physical laws of the Universe. It's more like a bra for your ice cream or a nice, supportive pair of dessert hosiery. As the h… [+222 chars]"
+    },
+    {
+      "source": {
+        "id": "nbc-news",
+        "name": "NBC News"
+      },
+      "author": "Mike Hixenbaugh",
+      "title": "How the Chi Alpha college ministry failed to stop a sex offender from abusing students in Texas - NBC News",
+      "description": "Daniel Savala urged generations of Chi Alpha students to get naked in his Houston sauna. Now some say the Assemblies of God campus ministry didn’t do enough to stop him from abusing children.",
+      "url": "https://www.nbcnews.com/news/us-news/chi-alpha-texas-abuse-allegations-christian-missionary-sex-offender-rcna220069",
+      "urlToImage": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2025-07/250729-savala-chi-alpha-abuse-share-cs-b3bb52.jpg",
+      "publishedAt": "2025-08-04T09:00:43Z",
+      "content": "This article is part of Pastors and Prey, a series investigating sex abuse allegations in the Assemblies of God.\r\nHOUSTON Daniel Savala leans back in a cloth armchair, raises his right hand and swear… [+8652 chars]"
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "NPR"
+      },
+      "author": "Rafael Nam",
+      "title": "As Trump's tariffs take shape, is America really winning? - NPR",
+      "description": "The president says his tariffs will spur America into a \"golden age,\" but that remains far from certain. Here are 5 things to know about how his trade policies could impact the U.S. and the global economy.",
+      "url": "https://www.npr.org/2025/08/04/nx-s1-5487592/global-economy-tariffs-inflation-prices",
+      "urlToImage": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/8082x4546+0+350/resize/1400/quality/100/format/jpeg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F30%2F49%2F7e18bbe045f5bf611089b2ef0a03%2Fgettyimages-2208184903.jpg",
+      "publishedAt": "2025-08-04T09:00:00Z",
+      "content": "When it comes to tariffs, President Trump is clear: America is winning.\r\nAs his administration imposes sweeping tariffs across the world, President Trump argues that the import taxes will make Americ… [+8260 chars]"
+    },
+    {
+      "source": {
+        "id": "abc-news",
+        "name": "ABC News"
+      },
+      "author": "ABC News",
+      "title": "South Korea begins removing loudspeakers at North Korean border - ABC News",
+      "description": null,
+      "url": "https://abcnews.go.com/International/south-korea-begins-removing-loudspeakers-north-korean-border/story?id\\\\u003d124336016",
+      "urlToImage": null,
+      "publishedAt": "2025-08-04T07:48:18Z",
+      "content": null
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "Android Authority"
+      },
+      "author": null,
+      "title": "A truck carrying thousands of Galaxy Z Fold 7, Flip 7 units just got stolen - Android Authority",
+      "description": "How popular is the Samsung Galaxy Z7 series? Well, a truck carrying thousands of Galaxy Z Fold 7 and Z Flip 7 units was stolen in London.",
+      "url": "https://www.androidauthority.com/samsung-galaxy-z-fold-7-flip-7-truck-stolen-3583527/",
+      "urlToImage": "https://www.androidauthority.com/wp-content/uploads/2025/07/Samsung-Galaxy-Z-Flip-7-vs-Flip-7-FE-vs-Fold-7.jpg",
+      "publishedAt": "2025-08-04T06:38:14Z",
+      "content": "\u003Cul\u003E\u003Cli\u003EA truck carrying 12,000 Galaxy phones, including 5,000 Galaxy Z Fold 7 and Z Flip 7 models, was stolen in London.\u003C/li\u003E\u003Cli\u003EThe shipment was apparently worth almost $10 million, but it was insu… [+1870 chars]"
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "Deadline"
+      },
+      "author": "Tom Tapp",
+      "title": "‘Americana’ Premiere: Sydney Sweeney Steps Out Amid Ad Controversy - Deadline",
+      "description": "Sydney Sweeney stepped out for the first time since the uproar began for a Los Angeles screening of the appropriately-titled 'Americana.'",
+      "url": "https://deadline.com/gallery/sydney-sweeney-american-eagle-public-appearance/",
+      "urlToImage": "https://deadline.com/wp-content/uploads/2025/08/Screenshot-2025-08-03-at-10.14.47 PM.png?w=1024",
+      "publishedAt": "2025-08-04T05:43:00Z",
+      "content": "As conservative pundits and Vice President JD Vance decry a few progressives’ knee jerk reaction to the wordplay in Sydney Sweeney’s American Eagle ad campaign, the actress has stayed out of the publ… [+1041 chars]"
+    },
+    {
+      "source": {
+        "id": "axios",
+        "name": "Axios"
+      },
+      "author": "Rebecca Falconer",
+      "title": "\"This truancy ends now\": Texas governor threatens to remove Democrats who fled state - Axios",
+      "description": "Texas' attorney general Ken Paxton vowed to \"hunt down\" the Democrats.",
+      "url": "https://www.axios.com/2025/08/03/texas-democrats-redistricting-republicans-trump-chicago",
+      "urlToImage": "https://images.axios.com/acM0IGmi7FiE5rh8KA50j6EgE6s=/291x294:1532x992/1366x768/2025/08/04/1754280075004.jpeg",
+      "publishedAt": "2025-08-04T05:38:32Z",
+      "content": "\u003Cul\u003E\u003Cli\u003ETexas Republicans have threatened to arrest the Democrats over the action. Democratic Caucus chair Gene Wu said at a Sunday evening briefing with Illinois Gov. JB Pritzker after arriving in C… [+3523 chars]"
+    },
+    {
+      "source": {
+        "id": null,
+        "name": "NPR"
+      },
+      "author": "The Associated Press",
+      "title": "Fresh clashes break out in Syria as the interim government struggles to ease tensions - NPR",
+      "description": "The Syrian government under interim President Ahmad al-Sharaa has been struggling to consolidate control since he led a surprise insurgency that ousted former President Bashar Assad in December.",
+      "url": "https://www.npr.org/2025/08/04/nx-s1-5492045/syria-druze-kurds-clashes",
+      "urlToImage": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5255x2956+0+274/resize/1400/quality/100/format/jpeg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F2c%2F93%2Fc8cd83894dd480e508f1e82261ce%2Fap25201464519512.jpg",
+      "publishedAt": "2025-08-04T05:24:48Z",
+      "content": "BEIRUT New outbreaks of violence overnight into Sunday rocked Syria at two distinct flashpoints, straining a fragile ceasefire and calling into question the ability of the transitional government to … [+4691 chars]"
+    }
+  ]
+  constructor() {
+    super();
+    this.state = {
+      articles: [],
+      loading: false,
+      page: 1,
+      totalResults: 0,
+      pageSize: 5,
+    };
+  }
+
+  async upDateNews() {
+    const url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=d5347f1d845e4fe29d156ca6b935e6ac&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+    this.setState({ loading: true });
+    let data = await fetch(url);
+    let parseData = await data.json();
+    this.setState({
+      articles: parseData.articles || [],
+      totalResults: parseData.totalResults,
+      loading: false
+    });
+  }
+
+ async componentDidMount() {
+  let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=d5347f1d845e4fe29d156ca6b935e6ac&page=${this.state.page}1&pageSize=${this.props.pageSize}`;
+  let data = await fetch(url);
+  let parseData = await data.json();
+  console.log("API response:", parseData); // Add this line
+  this.setState({ articles: parseData.articles || [], totalResults: parseData.totalResults });
+}
+
+  handlePrevClick = async () => {
+    let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=d5347f1d845e4fe29d156ca6b935e6ac&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
+    let data = await fetch(url);
+    let parseData = await data.json();
+    this.setState({
+      articles: parseData.articles || [],
+      page: this.state.page - 1,
+      totalResults: parseData.totalResults
+    });
+  }
+
+  handleNextClick = async () => {
+    if (this.state.page + 1 > Math.ceil(this.state.totalResults / this.props.pageSize)) {
+      // No more pages
+    } else {
+      let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=${this.props.apiKey}d5347f1d845e4fe29d156ca6b935e6ac&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
+      let data = await fetch(url);
+      let parseData = await data.json();
+      this.setState({
+        articles: parseData.articles || [],
+        page: this.state.page + 1,
+        totalResults: parseData.totalResults
+      });
+    }
+  }
+
+  fetchMoreData = async () => {
+    let nextPage = this.state.page + 1;
+    const url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=d5347f1d845e4fe29d156ca6b935e6ac&page=${nextPage}&pageSize=${this.props.pageSize}`;
+    this.setState({ loading: true, page: nextPage });
+    let data = await fetch(url);
+    let parseData = await data.json();
+    this.setState({
+      articles: this.state.articles.concat(parseData.articles || []),
+      totalResults: parseData.totalResults,
+      loading: false
+    });
+  };
+
+  render() {
+    return (
+      <div className="container my-3">
+        <h2 className='text-center' style={{ margin: '35px 0px' }}>NewsMonkey - Top Headlines</h2>
+        <h2>NewsMonkey-Top Headlines</h2>
+        <InfiniteScroll
+          dataLength={this.state.articles.length}
+          next={this.fetchMoreData}
+          hasMore={this.state.articles.length < this.state.totalResults}
+          loader={this.state.loading && <h4>Loading...</h4>}
+        >
+          <div className='container'>
+            <div className="row">
+              {this.state.articles.map((element) => {
+                return (
+                  <div className="col-md-4" key={element.url}>
+                    <NewsItem
+                      title={element.title ? element.title.slice(0, 45) : ""}
+                      description={element.description ? element.description.slice(0, 88) : ""}
+                      imageUrl={element.urlToImage}
+                      newsUrl={element.url}
+                      author={element.author}
+                      date={element.publishedAt}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </InfiniteScroll>
+        <div className="container d-flex justify-content-between">
+          <button disabled={this.state.page <= 1} type="button" className="btn btn-dark" onClick={this.handlePrevClick}> &larr; Previous</button>
+          <button disabled={this.state.page + 1 > Math.ceil(this.state.totalResults / this.props.pageSize)} type="button" className="btn btn-dark" onClick={this.handleNextClick}>next &rarr;</button>
+        </div>
+      </div>
+    )
+  }
+}
+
+export default News
